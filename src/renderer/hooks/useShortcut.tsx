@@ -102,5 +102,22 @@ export default function useShortcut() {
       navigateToSettings()
       return
     }
+
+    // PageUp / PageDown: scroll the conversation message list up / down by a page.
+    // The input box is usually focused, so the browser won't scroll the message list on
+    // its own (the Virtuoso container isn't focused); drive it explicitly here. PageUp/
+    // PageDown don't conflict with text input, so they work regardless of focus.
+    if (e.code === 'PageUp' || e.code === 'PageDown') {
+      const virtuoso = uiStore.getState().messageScrolling?.current
+      if (!virtuoso) {
+        return
+      }
+      e.preventDefault()
+      const viewport = uiStore.getState().messageListElement?.current?.clientHeight ?? 600
+      const step = viewport * 0.9 // one page, keeping ~10% overlap for reading continuity
+      // Instant jump (matches native PageUp/PageDown); 'smooth' is sluggish for a full page and queues up on rapid presses
+      virtuoso.scrollBy({ top: e.code === 'PageDown' ? step : -step, behavior: 'auto' })
+      return
+    }
   }
 }
