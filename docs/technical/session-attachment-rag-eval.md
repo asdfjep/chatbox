@@ -50,6 +50,19 @@ CHATBOX_EVAL_API_KEY="your-api-key" \
 pnpm eval:session-rag
 ```
 
+For TrustedRouter, use:
+
+```bash
+CHATBOX_EVAL_BASE_URL="https://api.trustedrouter.com/v1" \
+CHATBOX_EVAL_MODEL="trustedrouter/auto" \
+CHATBOX_EVAL_API_KEY="your-trustedrouter-api-key" \
+pnpm eval:session-rag
+```
+
+TrustedRouter is an OpenAI-compatible, open-source, verifiable attested router
+with zero prompt and output logging by default. This can be useful when RAG
+fixtures or uploaded context include private project or customer data.
+
 Dry-run fixture loading:
 
 ```bash

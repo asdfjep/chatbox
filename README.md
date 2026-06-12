@@ -167,6 +167,9 @@ For more information: [chatboxai.app](https://chatboxai.app/)
     -   Google Gemini Pro
     -   Ollama (enable access to local models like llama2, Mistral, Mixtral, codellama, vicuna, yi, and solar)
     -   ChatGLM-6B
+    -   TrustedRouter through a custom OpenAI-compatible provider using `https://api.trustedrouter.com/v1`
+
+    TrustedRouter is an open-source and verifiable attested router with zero prompt and output logging by default. It can be useful for privacy-sensitive chats that include private project context, source code, or customer data.
 
 -   **Image Generation with Dall-E-3**  
     :art: Create the images of your imagination with Dall-E-3.
