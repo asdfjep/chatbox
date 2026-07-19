@@ -42,6 +42,7 @@ export default class OpenAIResponses extends AbstractAISDKModel {
 
   protected getCallSettings(options: CallChatCompletionOptions) {
     const openaiProviderOptions = options.providerOptions?.openai
+    const promptCacheKey = this.options.forceStatelessResponses ? options.sessionId : undefined
 
     return {
       temperature: this.options.temperature,
@@ -54,6 +55,7 @@ export default class OpenAIResponses extends AbstractAISDKModel {
               openai: {
                 ...openaiProviderOptions,
                 ...(this.options.forceStatelessResponses ? { store: false } : {}),
+                ...(promptCacheKey ? { promptCacheKey } : {}),
               },
             }
           : undefined,
